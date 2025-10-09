@@ -1,8 +1,4 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl">費用を追加</h2>
-    </x-slot>
-
     <div class="container max-w-2xl mx-auto py-10 mt-3">
             <form action="{{ route('expenses.store', $trip) }}" method="post">
                 @csrf
@@ -47,8 +43,8 @@
                 </div>
 
                 <div class="flex justify-end gap-2">
-                    <a href="{{ route('trips.show', ['trip' => $trip, 'tab' => 'expense']) }}" class="px-4 py-2 bg-gray-200 rounded">戻る</a>
-                    <button class="px-4 py-2 bg-indigo-600 rounded">追加</button>
+                    <a href="{{ route('trips.show', ['trip' => $trip, 'tab' => 'expense']) }}" class="px-4 py-2 hover:bg-gray-200 rounded">戻る</a>
+                    <button class="px-4 py-2 hover:bg-cyan-200 rounded">追加</button>
                 </div>
             </form>
     </div>

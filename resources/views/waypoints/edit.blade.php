@@ -23,8 +23,8 @@
                 </div>
 
                 <div class="flex justify-end gap-2">
-                    <a href="{{ route('trips.show', ['trip' => $trip, 'tab' => 'waypoints']) }}" class="px-4 py-2 bg-gray-200 rounded">戻る</a>
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 rounded">更新</button>
+                    <a href="{{ route('trips.show', ['trip' => $trip, 'tab' => 'waypoints']) }}" class="px-4 py-2 hover:bg-gray-200 rounded">戻る</a>
+                    <button type="submit" class="px-4 py-2 hover:bg-yellow-100 rounded">更新</button>
                 </div>
 
             </form>

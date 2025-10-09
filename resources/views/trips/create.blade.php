@@ -27,8 +27,8 @@
                     @error('cover_image')<p class="text-sm text-red-600">{{$message}}</p>@enderror
                 </div>
                 <div class="flex justify-end gap-2">
-                    <a href="{{ route('trips.index') }}" class="px-4 py-2 rounded bg-gray-200 text-gray-700">戻る</a>
-                    <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-700">保存</button>
+                    <a href="{{ route('trips.index') }}" class="px-4 py-2 rounded hover:bg-gray-200 text-gray-700">戻る</a>
+                    <button class="px-4 py-2 rounded hover:bg-cyan-100">保存</button>
                 </div>
             </form>
         </div>

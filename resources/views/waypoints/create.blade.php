@@ -1,10 +1,6 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl">ピンを追加</h2>
-    </x-slot>
-
     <section class="text-gray-600 body-font">
-        <div class="container px-5 py-24 mx-auto">
+        <div class="container px-5 py-8 mx-auto">
             <form action="{{ route('waypoints.store', $trip ) }}" method="post">
             @csrf
                 <div class="mb-4 mt-3">
@@ -22,8 +18,8 @@
                 </div>
 
                 <div class="flex justify-end gap-2">
-                    <a href="{{ route('trips.show', ['trip' => $trip, 'tab' => 'waypoints']) }}" class="px-4 py-2 bg-gray-200 rounded">戻る</a>
-                    <button type="submit" class="px-4 py-2 bg-indigo-600 rounded">追加</button>
+                    <a href="{{ route('trips.show', ['trip' => $trip, 'tab' => 'waypoints']) }}" class="px-4 py-2 hover:bg-gray-200 rounded">戻る</a>
+                    <button type="submit" class="px-4 py-2 hover:bg-cyan-200 rounded">追加</button>
                 </div>
 
 

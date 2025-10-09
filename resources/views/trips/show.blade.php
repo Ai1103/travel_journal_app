@@ -52,7 +52,7 @@
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-semibold">出発到着地点</h3>
                             <a href="{{ route('waypoints.create', $trip) }}"
-                                class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-700">
+                                class="px-3 py-1.5 rounded hover:bg-cyan-200">
                                 + 追加
                             </a>
                         </div>
@@ -64,11 +64,11 @@
                                 <div class="text-sm text-gray-500">{{ optional($wp->visited_on)->toDateString() }}</div>
                             </div>
                             <div class="flex space-x-2">
-                                <a href="{{ route('waypoints.edit', [$trip, $wp])}}" class="ml-auto bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
+                                <a href="{{ route('waypoints.edit', [$trip, $wp])}}" class="ml-auto hover:bg-yellow-100 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
                                 <form method="POST" action="{{ route('waypoints.destroy', [$trip, $wp] )}}">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="flex ml-auto bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded">
+                                    <button type="submit" class="flex ml-auto border-0 py-2 px-6 focus:outline-none hover:bg-red-100 rounded">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </form>
@@ -85,7 +85,7 @@
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-semibold">費用</h3>
                             <a href="{{ route('expenses.create', $trip) }}"
-                                class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-700">
+                                class="px-3 py-1.5 rounded hover:bg-cyan-200">
                                 + 追加
                             </a>
                         </div>
@@ -101,11 +101,11 @@
 
                                 </div>
                                 <div class="flex space-x-2">
-                                    <a href="{{ route('expenses.edit', [$trip, $expense])}}" class="ml-auto bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
+                                    <a href="{{ route('expenses.edit', [$trip, $expense])}}" class="ml-auto hover:bg-yellow-100 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
                                     <form method="POST" action="{{ route('expenses.destroy', [$trip, $expense] )}}">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="flex ml-auto bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded">
+                                        <button type="submit" class="flex ml-auto border-0 py-2 px-6 focus:outline-none hover:bg-red-100 rounded">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
@@ -121,7 +121,7 @@
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-semibold">宿泊場所</h3>
                             <a href="{{ route('stays.create', $trip) }}"
-                                class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-700">
+                                class="px-3 py-1.5 rounded hover:bg-cyan-200">
                                 + 追加
                             </a>
                         </div>
@@ -137,11 +137,11 @@
                                     <div class="text-sm text-gray-500">メモ: {{ $stay->note }}</div>
                                 </div>
                                 <div class="flex space-x-2">
-                                    <a href="{{ route('stays.edit', [$trip, $stay])}}" class="ml-auto bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
+                                    <a href="{{ route('stays.edit', [$trip, $stay])}}" class="ml-auto hover:bg-yellow-100 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
                                     <form method="POST" action="{{ route('stays.destroy', [$trip, $stay] )}}">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="flex ml-auto bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded">
+                                        <button type="submit" class="flex ml-auto border-0 py-2 px-6 focus:outline-none hover:bg-red-100 rounded">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
@@ -157,7 +157,7 @@
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-semibold">観光・レストランなど</h3>
                             <a href="{{ route('visits.create', $trip) }}"
-                                class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-700">
+                                class="px-3 py-1.5 rounded hover:bg-cyan-200">
                                 + 追加
                             </a>
                         </div>
@@ -174,11 +174,11 @@
 
                                 </div>
                                 <div class="flex space-x-2">
-                                    <a href="{{ route('visits.edit', [$trip, $visit])}}" class="ml-auto bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
+                                    <a href="{{ route('visits.edit', [$trip, $visit])}}" class="ml-auto hover:bg-yellow-100 px-4 py-2 rounded"><i class="bi bi-pencil"></i></a>
                                     <form method="POST" action="{{ route('visits.destroy', [$trip, $visit] )}}">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="flex ml-auto bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded">
+                                        <button type="submit" class="flex ml-auto  border-0 py-2 px-6 focus:outline-none hover:bg-red-100 rounded">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
@@ -193,7 +193,7 @@
                     <div class="bg-white rounded shadow p-4 mb-6">
                         <h3 class="font-semibold mb-3">写真</h3>
                         <a href="{{ route('photos.create', $trip) }}"
-                                class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-700">
+                                class="px-3 py-1.5 rounded hover:bg-cyan-200">
                                 + 追加
                         </a>
                         <div class="flex flex-wrap -m-4">
@@ -212,7 +212,7 @@
                             <div>
                                 <img src="{{ asset('storage/'.$photo->path) }}" class="block w-full h-40 object-cover rounded ">
                                 <div class="mt-2 text-right">
-                                    <form method="POST" action="{{ route('photos.destroy', [$trip,$photo]) }}" class="inline-block">
+                                    <form method="POST" action="{{ route('photos.destroy', [$trip,$photo]) }}" class="inline-block hover:bg-red-100 rounded">
                                     @csrf @method('DELETE')
                                     <button class="btn"><i class="bi bi-trash"></i></button>
                                     </form>
@@ -225,6 +225,6 @@
                 </div>
             </div>
     </div>
-      <a href="{{ route('trips.index') }}" class="text-indigo-600 underline mt-6 inline-block">← Back to Trips</a>
+      <a href="{{ route('trips.index') }}" class="text-gray-600 mt-6 inline-block">← Back to Trips</a>
 </div>
 </x-app-layout>
