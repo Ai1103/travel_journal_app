@@ -1,0 +1,22 @@
+
+#map {
+    min-height: 420px;
+    border-radius: 8px;
+  }
+
+
+  .pac-container {
+    z-index: 2000 !important;
+  }
+
+  
+  .waypoint-card {
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: .75rem;
+    background: #fff;
+  }
+  .waypoint-card .meta {
+    color: #6b7280;
+    font-size: 0.875rem;
+  }

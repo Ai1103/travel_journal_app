@@ -17,6 +17,7 @@ class Waypoint extends Model
         'lat',
         'lng',
         'note',
+        'address',
     ];
 
     protected $casts = [

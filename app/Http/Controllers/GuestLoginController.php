@@ -18,7 +18,6 @@ class GuestLoginController extends Controller
             ['email' => 'guest@example.com'],
             ['name' => 'Guest User', 'password' => bcrypt(Str::random(32))]
         );
-
         Auth::login($user);
         return redirect()->route('trips.index');
     }

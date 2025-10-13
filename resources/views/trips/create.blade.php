@@ -22,10 +22,12 @@
                             value="{{ old('ended_on') }}">
                     </div>
                 </div>
+                
                 <div>
                     <input type="file" name="cover_image" class="block w-full rounded border-gray-300" accept="image/*,.heic,.heif">
                     @error('cover_image')<p class="text-sm text-red-600">{{$message}}</p>@enderror
                 </div>
+
                 <div class="flex justify-end gap-2">
                     <a href="{{ route('trips.index') }}" class="px-4 py-2 rounded hover:bg-gray-200 text-gray-700">戻る</a>
                     <button class="px-4 py-2 rounded hover:bg-cyan-100">保存</button>

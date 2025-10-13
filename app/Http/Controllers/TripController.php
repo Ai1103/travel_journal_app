@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Trip;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 
 
@@ -22,7 +23,35 @@ class TripController extends Controller
     public function show(Trip $trip)
     {
         $trip->load('expenses');
-        return view('trips.show', compact('trip'));
+        $totalJPY = (float) DB::table('expenses')
+            ->where('trip_id', $trip->id)
+            ->sum('converted_amount');
+
+        $trip->load([
+            'waypoints:id,trip_id,place_name,note,visited_on,lat,lng,address'
+        ]);
+
+        $center = ['lat' => 35.681236, 'lng' => 139.767125];
+
+        $points = $trip->waypoints()
+            ->whereNotNull('lat')->whereNotNull('lng')
+            ->orderBy('visited_on')   
+            ->get(['place_name as name', 'note', 'visited_on', 'address', 'lat', 'lng'])
+            ->map(function($w){
+                return [
+                    'name' => $w->name,
+                    'note' => $w->note,
+                    'date' => optional($w->visited_on)->toDateString(),
+                    'address' => $w->address,
+                    'lat' => (float)$w->lat,
+                    'lng' => (float)$w->lng,
+                ];
+            });
+            return view('trips.show', [
+                'trip' => $trip,
+                'totalJPY' => $totalJPY,
+                'points' => $points,
+            ]);
     }
 
     public function create()

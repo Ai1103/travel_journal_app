@@ -14,8 +14,8 @@
         <div class="max-w-7xl mx-auto px-5 pt-8 pb-24">
           @if ($trips->isEmpty())
             <div class="text-center rounded-lg p-10">
-              <p class="mb-4 text-gray-700">まだ旅行の記録がありません</p>
-              <a href="{{ route('trips.create') }}" class="text-gray-600 hover:underline">旅行を作成する</a>
+                <p class="mb-4 text-gray-700">まだ旅行の記録がありません</p>
+              <a href="{{ route('trips.create') }}" class="btn btn-info text-white">旅行を作成する</a>
             </div>
           @else
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">

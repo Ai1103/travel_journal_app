@@ -36,7 +36,7 @@ class PhotoController extends Controller
         ]);
 
         foreach ($request->file('images') as $file) {
-            $path = $file->store('images', 'public'); // storage/app/public/images/
+            $path = $file->store('images', 'public');
             $trip->photos()->create(['path' => $path]);
         }
         return redirect()->route('trips.show', ['trip' => $trip, 'tab' => 'photos']);

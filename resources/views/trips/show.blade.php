@@ -15,7 +15,7 @@
                     <button class= "nav-link {{ $activeTab==='waypoints' ? 'active' : '' }}"
                             id="tab-waypoints-tab" data-bs-toggle="tab" data-bs-target="#tab-waypoints"
                             type="button" role="tab" aria-controls="tab-waypoints"
-                            aria-selected="{{ $activeTab ==='waypoints' ? 'true' : 'false' }}">出発到着地点
+                            aria-selected="{{ $activeTab ==='waypoints' ? 'true' : 'false' }}">経由地
                     </button>
                 </li>
                 <li class="nav-item">
@@ -46,17 +46,25 @@
                 </li>
             </ul>
             <div class="tab-content mt-4" id="tripTabsContent">
-
                 <div class="tab-pane fade {{ $activeTab==='waypoints' ? 'show active' : '' }}" id="tab-waypoints" role="tabpanel" aria-labelledby="tab-waypoints-tab" tabindex="0">
                     <div class="bg-white rounded shadow p-4 mb-6">
                         <div class="flex items-center justify-between mb-3">
-                            <h3 class="font-semibold">出発到着地点</h3>
+                            <h3 class="font-semibold">経由地</h3>
                             <a href="{{ route('waypoints.create', $trip) }}"
                                 class="px-3 py-1.5 rounded hover:bg-cyan-200">
                                 + 追加
                             </a>
                         </div>
-                    @forelse ($trip->waypoints as $wp)
+                        <div id="trip-map" class="rounded border" style="height: 420px;"></div>
+                        @push('page-scripts')
+                            @vite('resources/js/trip_map.js')
+                            <script>
+                                const center = @json($center ?? ['lat' => 35.681236, 'lng' => 139.767125]);
+                                window.TRIP_POINTS     = @json($points);
+                            </script>
+                            <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google.maps_js_key') }}&callback=initTripMap" async defer></script>
+                        @endpush
+                        @forelse ($trip->waypoints as $wp)
                         <div class="flex items-center justify-between py-2 border-b">
                             <div>
                                 <div class="font-medium">{{ $wp->place_name }}</div>
@@ -84,12 +92,15 @@
                     <div class="bg-white rounded shadow p-4 mb-6">
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-semibold">費用</h3>
+                            <div>
+                                合計金額：
+                                {{ number_format($totalJPY) }}円
+                              </div>
                             <a href="{{ route('expenses.create', $trip) }}"
                                 class="px-3 py-1.5 rounded hover:bg-cyan-200">
                                 + 追加
                             </a>
                         </div>
-
                         @forelse ($trip->expenses as $expense)
                             <div class="flex items-center justify-between py-2 border-b">
                                 <div>
