@@ -28,8 +28,8 @@
                     @error('cover_image')<p class="text-sm text-red-600">{{$message}}</p>@enderror
                 </div>
                 <div class="flex justify-end gap-2">
-                    <a href="{{ url()->previous() }}" class="px-4 py-2 rounded bg-gray-200 text-gray-700">戻る</a>
-                    <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-700">更新</button>
+                    <a href="{{ url()->previous() }}" class="px-4 py-2 rounded hover:bg-gray-200 text-gray-700">戻る</a>
+                    <button class="px-4 py-2 rounded hover:bg-yellow-100">更新</button>
                 </div>
             </form>
         </div>

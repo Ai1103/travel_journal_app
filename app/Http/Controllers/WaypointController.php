@@ -34,6 +34,8 @@ class WaypointController extends Controller
             'lat' => 'nullable|numeric',
             'lng' => 'nullable|numeric',
             'note'  => 'nullable|string|max:255',
+            'address'    => ['nullable','string','max:255'],
+            'place_id'   => ['nullable','string','max:255'],
         ]);
 
         $trip->waypoints()->create($data);
