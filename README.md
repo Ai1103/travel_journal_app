@@ -7,8 +7,9 @@
 ![alt text](public/images/image_top.png)
 
 ## URL
- https://travel-journal-app.com
- ゲストログインボタンから、メールアドレスとパスワードを入力せずにログインできます。
+[https://travel-journal-app.com](https://travel-journal-app.com)<br>
+ゲストログインボタンから、メールアドレスとパスワードを入力せずにログインできます。
+
 ## 使用技術
 
 - **フロントエンド**  
