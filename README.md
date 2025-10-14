@@ -15,7 +15,7 @@
 - **フロントエンド**  
   Blade / Tailwind CSS / Bootstrap / JavaScript
 - **バックエンド**  
-  PHP 7.4 / Laravel 10
+  PHP 8.2 / Laravel 12
 - **データベース**  
   MySQL
 - **認証**  
