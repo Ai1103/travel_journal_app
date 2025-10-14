@@ -7,7 +7,7 @@
 ![alt text](public/images/image_top.png)
 
 ## URL
- https://plumbadger436.sakura.ne.jp/travel/
+ https://travel-journal-app.com
  ゲストログインボタンから、メールアドレスとパスワードを入力せずにログインできます。
 ## 使用技術
 
