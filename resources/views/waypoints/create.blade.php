@@ -17,7 +17,7 @@
                     <input name="note" class="mt-1 w-full border rounded px-3 py-2">
                 </div>
 
-              
+
                 <input type="hidden" name="lat" id="lat">
                 <input type="hidden" name="lng" id="lng">
                 <input type="hidden" name="address" id="address">
@@ -31,7 +31,7 @@
 
             <div id="map" class="rounded border" style="height: 420px;"></div>
 
-            @vite(['resources/css/trips.css','resources/js/waypoints.js'])
+            @vite(['resources/js/waypoints.js'])
             <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google.maps_js_key') }}&libraries=places&callback=initTripMap" async defer></script>
 
         </div>

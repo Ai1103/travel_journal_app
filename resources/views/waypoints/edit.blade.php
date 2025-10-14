@@ -18,7 +18,7 @@
                     <input value="{{ old('note', $waypoint->note) }}" name="note" class="mt-1 w-full border rounded px-3 py-2">
                 </div>
 
-              
+
                 <input type="hidden" name="lat" id="lat" value="{{ old('lat', $waypoint->lat) }}">
                 <input type="hidden" name="lng" id="lng" value="{{ old('lng', $waypoint->lng) }}">
                 <input type="hidden" name="address" id="address" value="{{ old('address', $waypoint->address) }}">
@@ -42,7 +42,7 @@
                 };
               </script>
 
-            @vite(['resources/css/trips.css','resources/js/waypoints.js'])
+            @vite(['resources/js/waypoints.js'])
 
 
             <script src="https://maps.googleapis.com/maps/api/js?key={{ config('services.google.maps_js_key') }}&libraries=places&callback=initTripMap" async defer></script>
