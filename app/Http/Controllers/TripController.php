@@ -14,10 +14,8 @@ class TripController extends Controller
     public function index()
     {
         $trips = Trip::where('user_id', auth()->id())
-        ->latest('started_on')->paginate(6);
-        return view('trips.index', [
-            'trips' => $trips
-        ]);
+            ->latest()->paginate(12);
+        return view('trips.index', compact('trips'));
     }
 
     public function show(Trip $trip)
@@ -35,7 +33,7 @@ class TripController extends Controller
 
         $points = $trip->waypoints()
             ->whereNotNull('lat')->whereNotNull('lng')
-            ->orderBy('visited_on')   
+            ->orderBy('visited_on')
             ->get(['place_name as name', 'note', 'visited_on', 'address', 'lat', 'lng'])
             ->map(function($w){
                 return [
