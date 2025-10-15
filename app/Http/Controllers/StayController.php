@@ -39,6 +39,9 @@ class StayController extends Controller
             'note' => 'nullable|string',
         ]);
 
+        $data['note']     = $data['note'] ?? '';
+        $data['address']  = $data['address'] ?? '';
+
         $trip->stays()->create($data);
        return redirect()->route('trips.show', ['trip' => $trip, 'tab' => 'stays'])->with('success', '追加しました');
     }

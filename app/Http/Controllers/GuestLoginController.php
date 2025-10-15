@@ -18,7 +18,7 @@ class GuestLoginController extends Controller
         $ts = Carbon::now()->format('Ymd-His');
         $name = "Guest {$ts}";
 
-        $email = 'guest_'.$ts.'_'.Str::lower(random(6)).'@example.com';
+        $email = 'guest_'.$ts.'_'.Str::lower(Str::random(6)).'@example.com';
 
         $user = User::create([
             'name' => $name,

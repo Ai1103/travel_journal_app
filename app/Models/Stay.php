@@ -11,7 +11,7 @@ class Stay extends Model
 
     protected $fillable = [
         'place_name','address','check_in','check_out',
-        'cost_amount','cost_currency','note',
+        'cost_amount','cost_currency','note', 'trip_id'
     ];
 
     protected $casts = [
